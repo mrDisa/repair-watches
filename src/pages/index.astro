@@ -1,147 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
-import Photo from '../components/Photo.astro';
 import Faq from '../components/Faq.astro';
-import CallCard from '../components/CallCard.astro';
-import ContactButtons from '../components/ContactButtons.astro';
-import { site, brands, steps, advantages, homeFaq } from '../data/site';
+import { site, steps, homeFaq } from '../data/site';
 import { services } from '../data/services';
 import { faqSchema } from '../lib/schema';
+const labels = ['Кварцевые часы', 'Механические часы', 'Чистка и профилактика', 'Немецкие и швейцарские', 'Старинные часы', 'Часы с боем и кукушкой'];
 ---
-<Base
-  title="Ремонт часов в Ставрополе — настенные часы, мастер с опытом 35 лет"
-  description="Ремонт настенных часов в Ставрополе: механические, кварцевые, с боем и кукушкой, винтажные. Выезд и приём на дому, диагностика. Звоните +7 928 321-37-80."
-  schema={[faqSchema(homeFaq)]}
->
-  <section class="hero">
-    <div class="wrap grid">
-      <div>
-        <h1>Ремонт настенных часов в Ставрополе</h1>
-        <p class="lead">Мастер {site.masterName}, опыт — {site.experienceYears} лет. Чиню механические и кварцевые часы, часы с боем и кукушкой, советские и старинные. Выезжаю по городу или принимаю на дому.</p>
-        <ContactButtons ghost />
-        <div class="facts">
-          <div><b>{site.experienceYears} лет</b>в ремонте часов</div>
-          <div><b>Цена</b>до начала работы</div>
-          <div><b>Выезд</b>или приём на дому</div>
-        </div>
+<Base title="Ремонт настенных часов в Ставрополе — мастер Карен, опыт 40 лет" description="Бережный ремонт настенных часов в Ставрополе. Мастер Карен: 40 лет опыта, механические, кварцевые и старинные часы. Выезд и приём по договорённости." schema={[faqSchema(homeFaq)]}>
+  <section class="atelier-hero" aria-labelledby="hero-title">
+    <div class="wrap hero-stage">
+      <div class="hero-topline"><span class="micro"><i class="status-dot"></i> Часовой мастер · Ставрополь</span><span class="micro hero-edition">Точность. Забота. Время.</span></div>
+      <div class="hero-copy">
+        <h1 id="hero-title">Возвращаю<br />времени<br /><span>ход.</span></h1>
+        <div class="hero-intro"><span class="intro-rule" aria-hidden="true"></span><p>Ремонт настенных часов.<br />Сохраняю механизм, характер<br />и то, что дорого вам.</p></div>
+        <a class="atelier-button" href={site.whatsapp} target="_blank" rel="noopener" data-goal="click_whatsapp">Обсудить ремонт <span aria-hidden="true">↗</span></a>
       </div>
-      <Photo src="/img/hero.webp" alt="Настенные часы с маятником" ratio="4/5" priority />
+      <div class="hero-mechanism">
+        <div class="dial-ring" aria-hidden="true"><span class="dial-top">XII</span><span class="dial-right">III</span><span class="dial-bottom">VI</span><span class="dial-left">IX</span></div>
+        <div class="mechanism-photo"><img src="/img/svc-cleaning.webp" alt="Латунные шестерни часового механизма крупным планом" width="1200" height="800" fetchpriority="high" /></div>
+        <span class="mechanism-pin pin-one" aria-hidden="true"></span><span class="mechanism-pin pin-two" aria-hidden="true"></span>
+        <span class="mechanism-label micro">Искусство точного хода<br /><b>Внимание к каждой детали</b></span>
+      </div>
+      <div class="hero-bottom"><span class="micro hero-signature">Частный мастер<br /><b>Карен Арсенович</b></span><a class="scroll-link micro" href="#uslugi">Знакомство с мастерством <span aria-hidden="true">↓</span></a><span class="micro hero-index">01 / Время продолжать</span></div>
     </div>
   </section>
 
-  <section class="section" id="uslugi">
+  <div class="trust-strip"><div class="wrap"><p><b>{site.experienceYears}</b><span>лет работы<br />с часовыми механизмами</span></p><p><span class="strip-symbol" aria-hidden="true">↗</span><span>Выезд по Ставрополю<br />и приём на дому</span></p><p><span class="strip-symbol" aria-hidden="true">◎</span><span>Стоимость согласуем<br />до начала ремонта</span></p></div></div>
+
+  <section class="atelier-section services-section paper" id="uslugi">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Услуги</span>
-        <h2>Что я чиню</h2>
-        <p>Цены указаны «от»: точную сумму называю после осмотра, до начала работы.</p>
-      </div>
-      <div class="cards c3">
-        {services.map((s) => (
-          <article class="card link has-photo">
-            <Photo src={s.photo} alt={s.photoCaption} ratio="3/2" />
-            <div class="card-body">
-              <h3><a class="stretch" href={`/uslugi/${s.slug}/`}>{s.name}</a></h3>
-              <p>{s.short}</p>
-              <span class="price">от {s.priceFrom} ₽</span>
-            </div>
-          </article>
-        ))}
+      <div class="editorial-heading"><span class="micro section-number">01 — Что я делаю</span><h2>У каждых часов —<br /><span class="muted-heading">свой характер.</span></h2><p>От привычного тиканья на кухне<br class="desktop-br" /> до боя семейных часов. Найду причину<br class="desktop-br" /> остановки и помогу вернуть им ход.</p></div>
+      <div class="service-composition">
+        <figure class="service-portrait"><img src="/img/hero.webp" alt="Деревянные настенные часы с маятником и резным корпусом" width="1200" height="1797" loading="lazy" /><figcaption><span class="micro">Вещи, которые остаются с нами</span><span aria-hidden="true">↗</span></figcaption></figure>
+        <div class="service-list">{services.map((s, i) => <a class="service-row" href={`/uslugi/${s.slug}/`}><span class="micro service-no">0{i + 1}</span><div><h3>{labels[i]}</h3><p>{s.short}</p></div><span class="service-price">от {s.priceFrom.toLocaleString('ru-RU')} ₽</span><span class="row-arrow" aria-hidden="true">↗</span></a>)}<p class="service-note micro">Точная стоимость — после осмотра механизма.<br />Каждую работу предварительно согласую с вами.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Марки</span>
-        <h2>Часы каких марок я чиню</h2>
-        <p>Это самые частые марки настенных часов. Если вашей нет в списке — пришлите фото, подскажу.</p>
-      </div>
-      <ul class="brands">{brands.map((b) => <li>{b}</li>)}</ul>
+  <section class="atelier-section master-section" id="master">
+    <div class="wrap"><div class="master-heading"><span class="micro section-number">02 — Личное дело</span><span class="micro">Мастер Карен / {site.city}</span></div>
+      <div class="master-composition"><div class="experience-mark"><b>{site.experienceYears}</b><span class="micro">лет опыта.<br />Тысячи точных движений.</span><div class="small-dial" aria-hidden="true"><i></i><i></i></div></div><div class="master-story"><h2>Есть вещи,<br />которым стоит<br /><span>дать время.</span></h2><p>Часы хранят больше, чем минуты. Знакомый бой, движение маятника, воспоминания о доме. Я помогаю сохранить эту связь.</p><p>Лично принимаю часы, разбираюсь в причине неисправности и выполняю ремонт. Стараюсь сохранить родные детали и характер механизма. Если ремонт не имеет смысла — честно скажу об этом.</p><a class="text-link" href="/o-mastere/">Больше о моём подходе <span aria-hidden="true">↗</span></a><div class="master-signoff"><span>Карен</span><span class="micro">Ваш часовой мастер</span></div></div></div>
     </div>
   </section>
 
-  <section class="section light">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Преимущества</span>
-        <h2>Почему обращаются ко мне</h2>
-      </div>
-      <div class="cards c3">
-        {advantages.map((a) => (
-          <div class="card"><h3>{a.t}</h3><p>{a.d}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <section class="atelier-section process-section" id="process"><div class="wrap"><div class="editorial-heading"><span class="micro section-number">03 — От звонка до точного хода</span><h2>Спокойно.<br /><span class="muted-heading">Понятно. По делу.</span></h2><p>Вы общаетесь напрямую с мастером.<br />Без посредников и неожиданных работ.</p></div><ol class="atelier-steps">{steps.map((s, i) => <li><div class="step-top"><span class="micro">0{i+1}</span><span aria-hidden="true">↗</span></div><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol></div></section>
 
-  <section class="section dark" id="kak-my-rabotaem">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Как это происходит</span>
-        <h2>Как мы работаем</h2>
-      </div>
-      <ol class="steps">
-        {steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
-      </ol>
-    </div>
-  </section>
+  <section class="detail-banner"><img src="/img/svc-mechanical.webp" alt="Детали механического часового механизма" width="1200" height="800" loading="lazy" /><div class="wrap"><span class="micro">Ремесло, в котором нет мелочей</span><p>Большая история.<br /><span>В каждой детали.</span></p><span class="micro detail-caption">Механика · Кварц · Маятник · Бой</span></div></section>
 
-  <section class="section" id="osmotr">
-    <div class="wrap split">
-      <Photo src="/img/svc-cleaning.webp" alt="Шестерни часового механизма крупным планом" caption="Механизм изнутри" ratio="4/3" />
-      <div>
-        <span class="eyebrow">Диагностика</span>
-        <h2>Что я проверяю при осмотре</h2>
-        <p>Причина остановки часов редко лежит на поверхности. Перед тем как назвать цену, я смотрю механизм целиком:</p>
-        <ul class="checks">
-          <li>состояние смазки и наличие загрязнений;</li>
-          <li>износ осей и отверстий в пластинах;</li>
-          <li>заводную пружину или гири, цепь и шнур;</li>
-          <li>анкерный ход, подвес и ход маятника;</li>
-          <li>узел боя и мелодию, если они есть;</li>
-          <li>стрелки, циферблат и крепление корпуса.</li>
-        </ul>
-        <p>После осмотра объясняю, что нашёл, и предлагаю варианты с ценой. Работу начинаю только с вашего согласия.</p>
-      </div>
-    </div>
-  </section>
+  <section class="atelier-section paper questions-section" id="faq"><div class="wrap faq-composition"><div><span class="micro section-number">04 — Перед знакомством</span><h2>Важные<br /><span class="muted-heading">вопросы.</span></h2><p>Не нашли свой ответ?<br />Позвоните — разберёмся вместе.</p><a class="text-link" href={`tel:${site.phone}`} data-goal="click_phone">{site.phoneDisplay} <span aria-hidden="true">↗</span></a></div><Faq items={homeFaq} /></div></section>
 
-  <section class="section alt">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Доверие</span>
-        <h2>Мастер, а не «сервис с конвейера»</h2>
-        <p>Я лично принимаю часы, осматриваю механизм и делаю ремонт. Не передаю работу другим и не называю цену по телефону вслепую. Если ремонт не имеет смысла, так и скажу. Подробнее — на странице <a href="/o-mastere/">«О мастере»</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section light" id="faq">
-    <div class="wrap prose">
-      <div class="section-head">
-        <span class="eyebrow">Вопросы</span>
-        <h2>Частые вопросы</h2>
-      </div>
-      <Faq items={homeFaq} />
-    </div>
-  </section>
-
-  <section class="section dark" id="kontakty">
-    <div class="wrap split">
-      <div>
-        <span class="eyebrow">Контакты</span>
-        <h2>Свяжитесь удобным способом</h2>
-        <ul class="contact-list">
-          <li><b>Телефон</b><a href={`tel:${site.phone}`} data-goal="click_phone">{site.phoneDisplay}</a></li>
-          <li><b>Где работаю</b>{site.city}. {site.area}</li>
-          <li><b>График</b>{site.hours}</li>
-        </ul>
-        <ContactButtons ghost />
-        <p style="margin-top:16px"><a href="/kontakty/">Все контакты и как отправить часы →</a></p>
-      </div>
-      <CallCard />
-    </div>
-  </section>
+  <section class="atelier-section contact-section" id="kontakty"><div class="wrap"><div class="contact-topline"><span class="micro section-number">05 — Начнём с разговора</span><span class="micro"><i class="status-dot"></i> {site.city}</span></div><h2>Пусть ваша история<br /><span>продолжается.</span></h2><div class="contact-bottom"><div><p>Расскажите о часах или отправьте фото.<br />Подскажу, с чего начать.</p><a class="contact-big-phone" href={`tel:${site.phone}`} data-goal="click_phone">{site.phoneDisplay} <span aria-hidden="true">↗</span></a></div><div class="contact-actions"><a class="atelier-button" href={site.whatsapp} target="_blank" rel="noopener" data-goal="click_whatsapp">Отправить фото в WhatsApp <span aria-hidden="true">↗</span></a><span class="micro">Выезд и приём на дому.<br />Время встречи — по договорённости.</span></div></div></div></section>
 </Base>
