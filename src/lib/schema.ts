@@ -1,5 +1,5 @@
 import { site } from '../data/site';
-import type { Service } from '../data/services';
+import { services, type Service } from '../data/services';
 
 const abs = (p: string) => site.url + p;
 export const businessId = abs('/#business');
@@ -23,13 +23,16 @@ export function businessSchema() {
       addressCountry: 'RU',
       ...(site.address ? { streetAddress: site.address } : {}),
     },
-    geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lon },
     areaServed: { '@type': 'City', name: site.city },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
-      closes: '23:59',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Ремонт настенных часов в Ставрополе',
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        url: abs(`/uslugi/${s.slug}/`),
+        priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'RUB', minPrice: s.priceFrom },
+        itemOffered: { '@type': 'Service', name: s.name, url: abs(`/uslugi/${s.slug}/`) },
+      })),
     },
     ...(sameAs.length ? { sameAs } : {}),
   };
@@ -75,5 +78,31 @@ export function breadcrumbSchema(items: { name: string; href: string }[]) {
       name: c.name,
       item: abs(c.href),
     })),
+  };
+}
+
+export function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': abs('/#website'),
+    url: abs('/'),
+    name: 'Мастер Карен — ремонт настенных часов в Ставрополе',
+    inLanguage: 'ru-RU',
+    publisher: { '@id': businessId },
+  };
+}
+
+export function webPageSchema(path: string, title: string, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': path === '/kontakty/' ? 'ContactPage' : path === '/o-mastere/' ? 'AboutPage' : 'WebPage',
+    '@id': abs(path + '#webpage'),
+    url: abs(path),
+    name: title,
+    description,
+    inLanguage: 'ru-RU',
+    isPartOf: { '@id': abs('/#website') },
+    about: { '@id': businessId },
   };
 }

@@ -6,12 +6,12 @@ import { services } from '../data/services';
 import { faqSchema } from '../lib/schema';
 const labels = ['Кварцевые часы', 'Механические часы', 'Чистка и профилактика', 'Немецкие и швейцарские', 'Старинные часы', 'Часы с боем и кукушкой'];
 ---
-<Base title="Ремонт настенных часов в Ставрополе — мастер Карен, опыт 40 лет" description="Бережный ремонт настенных часов в Ставрополе. Мастер Карен: 40 лет опыта, механические, кварцевые и старинные часы. Выезд и приём по договорённости." schema={[faqSchema(homeFaq)]}>
+<Base title="Ремонт часов в Ставрополе — настенные часы | Мастер Карен" description="Ремонт настенных часов в Ставрополе: механических, кварцевых, старинных, с боем и кукушкой. Карен Арсенович, 40 лет опыта. От 1 500 ₽, выезд по договорённости." schema={[faqSchema(homeFaq)]}>
   <section class="atelier-hero" aria-labelledby="hero-title">
     <div class="wrap hero-stage">
-      <div class="hero-topline"><span class="micro"><i class="status-dot"></i> Часовой мастер · Ставрополь</span><span class="micro hero-edition">Точность. Забота. Время.</span></div>
+      <div class="hero-topline"><h1 class="micro hero-topic"><i class="status-dot" aria-hidden="true"></i>Ремонт настенных часов в Ставрополе</h1><span class="micro hero-edition">Точность. Забота. Время.</span></div>
       <div class="hero-copy">
-        <h1 id="hero-title">Возвращаю<br />времени<br /><span>ход.</span></h1>
+        <p class="hero-title" id="hero-title">Возвращаю<br />времени<br /><span>ход.</span></p>
         <div class="hero-intro"><span class="intro-rule" aria-hidden="true"></span><p>Ремонт настенных часов.<br />Сохраняю механизм, характер<br />и то, что дорого вам.</p></div>
         <a class="atelier-button" href={site.whatsapp} target="_blank" rel="noopener" data-goal="click_whatsapp">Обсудить ремонт <span aria-hidden="true">↗</span></a>
       </div>
@@ -21,7 +21,7 @@ const labels = ['Кварцевые часы', 'Механические час�
         <span class="mechanism-pin pin-one" aria-hidden="true"></span><span class="mechanism-pin pin-two" aria-hidden="true"></span>
         <span class="mechanism-label micro">Искусство точного хода<br /><b>Внимание к каждой детали</b></span>
       </div>
-      <div class="hero-bottom"><span class="micro hero-signature">Частный мастер<br /><b>Карен Арсенович</b></span><a class="scroll-link micro" href="#uslugi">Знакомство с мастерством <span aria-hidden="true">↓</span></a><span class="micro hero-index">01 / Время продолжать</span></div>
+      <div class="hero-bottom"><span class="micro hero-signature">Частный мастер<br /><b>{site.masterFullName}</b></span><a class="scroll-link micro" href="#uslugi">Знакомство с мастерством <span aria-hidden="true">↓</span></a><span class="micro hero-index">01 / Время продолжать</span></div>
     </div>
   </section>
 
@@ -29,11 +29,12 @@ const labels = ['Кварцевые часы', 'Механические час�
 
   <section class="atelier-section services-section paper" id="uslugi">
     <div class="wrap">
-      <div class="editorial-heading"><span class="micro section-number">01 — Что я делаю</span><h2>У каждых часов —<br /><span class="muted-heading">свой характер.</span></h2><p>От привычного тиканья на кухне<br class="desktop-br" /> до боя семейных часов. Найду причину<br class="desktop-br" /> остановки и помогу вернуть им ход.</p></div>
+      <div class="editorial-heading"><span class="micro section-number">01 — Что я делаю</span><h2>У каждых часов —<br /><span class="muted-heading">свой характер.</span></h2><p>Ремонт механических, кварцевых<br class="desktop-br" /> и старинных настенных часов в Ставрополе.<br class="desktop-br" /> Выезд и приём по договорённости.</p></div>
       <div class="service-composition">
         <figure class="service-portrait"><img src="/img/hero.webp" alt="Деревянные настенные часы с маятником и резным корпусом" width="1200" height="1797" loading="lazy" /><figcaption><span class="micro">Вещи, которые остаются с нами</span><span aria-hidden="true">↗</span></figcaption></figure>
         <div class="service-list">{services.map((s, i) => <a class="service-row" href={`/uslugi/${s.slug}/`}><span class="micro service-no">0{i + 1}</span><div><h3>{labels[i]}</h3><p>{s.short}</p></div><span class="service-price">от {s.priceFrom.toLocaleString('ru-RU')} ₽</span><span class="row-arrow" aria-hidden="true">↗</span></a>)}<p class="service-note micro">Точная стоимость — после осмотра механизма.<br />Каждую работу предварительно согласую с вами.</p></div>
       </div>
+      <div class="repair-help"><div><h3>Часы остановились или сбился бой?</h3><p>Не пытайтесь заводить механизм силой. Если часы <a href="/uslugi/remont-mehanicheskih-chasov/">останавливаются после завода</a>, им может потребоваться ремонт механизма. При <a href="/uslugi/remont-chasov-s-boem-i-kukushkoj/">неправильном бое или молчащей кукушке</a> нужно проверить отдельный узел.</p></div><div><h3>Начните с фото часов</h3><p>Снимите часы целиком и циферблат, опишите, когда появилась неисправность. Механизм фотографируйте, только если он доступен без разборки. <a href="/kontakty/">Как передать часы мастеру</a> и договориться о выезде.</p></div></div>
     </div>
   </section>
 
