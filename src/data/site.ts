@@ -21,7 +21,7 @@ export const site = {
   // Аналитика и Вебмастер — подставьте значения, пустые не выводятся
   yandexMetrikaId: '',
   yandexVerification: 'cf34533d171ef6f8',
-  googleVerification: '',
+  googleVerification: 'ZpjWpRadCnPGwWjCWqWdilm9Tl2FbvAaj4kBFMCa-W8',
   twoGisUrl: '', // TODO: ссылка на карточку в 2ГИС
   yandexMapsUrl: '', // TODO: ссылка на карточку в Яндекс Картах
   avitoUrl: '', // TODO: ссылка на профиль на Авито
