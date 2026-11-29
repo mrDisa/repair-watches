@@ -20,7 +20,7 @@ export const site = {
   email: 'info@remont-chasov-stavropol.ru', // TODO: почта для обращений (в политике конфиденциальности)
   // Аналитика и Вебмастер — подставьте значения, пустые не выводятся
   yandexMetrikaId: '',
-  yandexVerification: '',
+  yandexVerification: 'cf34533d171ef6f8',
   googleVerification: '',
   twoGisUrl: '', // TODO: ссылка на карточку в 2ГИС
   yandexMapsUrl: '', // TODO: ссылка на карточку в Яндекс Картах
